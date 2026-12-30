@@ -1,0 +1,27 @@
+=== PhoenixGPU v1.0 standalone testbench ===
+--- 1. Control block
+[PASS] ID register                            got=50485831
+[PASS] VERSION register                       got=100     
+[PASS] IRQ_EN read-back                       got=3       
+--- 2. Screen clear
+[PASS] wrong pixels after clear               got=0       
+--- 3. 2D: point, line, triangle
+[PASS] point (10,10)                          got=ffffffff
+[PASS] beside point (11,10)                   got=ff000040
+[PASS] line start (400,50)                    got=ffffff00
+[PASS] line middle (450,50)                   got=ffffff00
+[PASS] line end (500,50)                      got=ffffff00
+[PASS] below line (450,51)                    got=ff000040
+[PASS] inside 2D triangle (120,120)           got=ff00ff00
+[PASS] outside 2D triangle (190,190)          got=ff000040
+--- 4. 3D: projection and Z-buffer
+[PASS] near triangle stays in front (320,230) got=ffff0000
+[PASS] background (320,320)                   got=ff000040
+[PASS] far pixels rejected by Z test          got=1       
+--- 5. 3D: culling and near-plane clip
+[PASS] back face culled                       got=1       
+[PASS] near-plane clip counted                got=1       
+--- Statistics
+triangles drawn=5 culled=1 pixels written=33820 z-fail=4950
+=== RESULT: 17 passed, 0 failed : PASS ===
+- tb/tb_gpu_standalone.sv:100: Verilog $finish
